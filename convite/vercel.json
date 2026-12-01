@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/convidado/:nome", "destination": "/api/convite?nome=:nome" }],
+  "functions": { "api/convite.js": { "includeFiles": "index.html" } }
+}

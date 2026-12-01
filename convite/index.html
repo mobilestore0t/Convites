@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--OG--><title>Convite de Casamento</title>
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lock">
+<!-- Ramo floral reutilizável -->
+<svg width="0" height="0" style="position:absolute"><symbol id="fl" viewBox="0 0 100 100"><path d="M10 95C30 60 50 40 90 8" fill="none" stroke="#9a7b4f" stroke-width="1.5"/><g fill="#c9b08a" opacity=".7"><ellipse cx="30" cy="62" rx="14" ry="6" transform="rotate(-50 30 62)"/><ellipse cx="50" cy="42" rx="14" ry="6" transform="rotate(-50 50 42)"/><ellipse cx="68" cy="26" rx="12" ry="5" transform="rotate(-50 68 26)"/></g><g fill="#f3e6d3" stroke="#b8924f"><circle cx="86" cy="12" r="7"/><circle cx="22" cy="78" r="5"/></g></symbol></svg>
+
+<!-- ENVELOPE -->
+<div id="env">
+  <svg class="fl tl"><use href="#fl"/></svg><svg class="fl br"><use href="#fl"/></svg>
+  <div class="flap"></div>
+  <button id="seal" aria-label="Abrir convite"><span data-c="ini"></span></button>
+  <p class="hint">Toque no selo para abrir</p>
+</div>
+<button id="mus" class="off" hidden aria-label="Música">♪</button>
+<audio id="aud" src="assets/audio/Alex Warren - Ordinary (Official Video)(MP3_160K).mp3" loop preload="none"></audio>
+
+<main id="inv">
+  <section class="cover"><svg class="fl tr"><use href="#fl"/></svg>
+    <p class="cap">O CASAMENTO DE</p>
+    <h1 class="script"><span data-c="n1"></span> <i>&amp;</i> <span data-c="n2"></span></h1>
+    <figure class="pol"><img id="capa" alt="Fotografia do casal"><span class="heart">♥</span></figure>
+  </section>
+
+  <section>
+    <div class="card"><h2>DATA DO EVENTO</h2><div class="big" id="dd"></div><p id="dm" class="mes"></p><p id="dy"></p><p id="dw"></p></div>
+    <div class="card" style="margin-top:20px"><p class="cap">COM A BÊNÇÃO DE DEUS E SEUS PAIS</p>
+      <p data-c="pai1"></p><p>&amp;</p><p data-c="pai2"></p>
+      <p class="script sm"><span data-c="n1"></span> &amp; <span data-c="n2"></span></p>
+      <p>têm a honra de convidar V. Exa. e família para a celebração do seu casamento, com a vossa presença a tornar este dia ainda mais especial.</p></div>
+  </section>
+
+  <section><h2>NOSSOS MOMENTOS</h2>
+    <div class="car"><button class="nav" id="pv">‹</button><div class="track" id="trk"></div><button class="nav" id="nx">›</button></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section><h2>CALENDÁRIO</h2><svg class="fl tr"><use href="#fl"/></svg>
+    <p class="mes" id="calt"></p><div id="cal"></div>
+    <button class="btn" id="ics">+ ADICIONAR AO CALENDÁRIO</button>
+  </section>
+
+  <div id="locs"></div>
+
+  <section><h2>DRESS CODE</h2><p id="dtxt"></p><div class="dots2" id="dcol"></div></section>
+
+  <section><div class="card"><h2>PROGRAMAÇÃO</h2><ul id="prog"></ul></div></section>
+
+  <section><h2>PRESENTES</h2>
+    <button id="gift" aria-label="Abrir lista de presentes">
+      <svg viewBox="0 0 120 110" width="150"><rect x="14" y="44" width="92" height="58" rx="4" fill="#e6d3b3" stroke="#b8924f"/><rect id="lid" x="8" y="30" width="104" height="22" rx="4" fill="#efe3d0" stroke="#b8924f"/><rect x="54" y="30" width="12" height="72" fill="#d4b483"/><path d="M60 30C40 4 20 18 38 30ZM60 30C80 4 100 18 82 30Z" fill="#d4b483" stroke="#b8924f"/></svg>
+    </button><p>Toque para abrir</p>
+  </section>
+
+  <section><h2>CONTAGEM DECRESCENTE</h2><p>Até ao nosso grande dia</p>
+    <div id="cd"><div class="card"><b id="c0"></b>Dias</div><div class="card"><b id="c1"></b>Horas</div><div class="card"><b id="c2"></b>Minutos</div><div class="card"><b id="c3"></b>Segundos</div></div>
+  </section>
+
+  <section><h2>PERGUNTAS FREQUENTES</h2><div id="faq"></div></section>
+
+  <section><h2>RSVP</h2>
+    <form id="rsvp" novalidate>
+      <input name="nome" placeholder="Nome(s) dos convidados">
+      <p class="cap">IRÁ COMPARECER?</p>
+      <label><input type="radio" name="r" value="Sim, estarei lá!"> Sim, estarei lá!</label>
+      <label><input type="radio" name="r" value="Não poderei ir"> Não poderei ir</label>
+      <textarea name="msg" rows="3" placeholder="Mensagem (opcional)"></textarea>
+      <p id="err" role="alert"></p>
+      <button class="btn" type="submit">Confirmar</button>
+    </form>
+    <div id="ok" class="card" hidden><p class="script sm">Obrigado!</p><p>A sua resposta foi preparada. Se o WhatsApp não abriu, <a id="wl" target="_blank" rel="noopener">toque aqui</a>.</p></div>
+  </section>
+
+  <footer><svg class="fl"><use href="#fl"/></svg><p class="script sm">Com amor, <span data-c="n1"></span> &amp; <span data-c="n2"></span></p><p>O amor é a nossa maior celebração.</p></footer>
+</main>
+
+<dialog id="gm"><h2>PRESENTES</h2><p id="gmsg"></p><ul id="glist"></ul><button class="btn" id="gx">Fechar</button></dialog>
+<script src="js/script.js"></script>
+</body>
+</html>
